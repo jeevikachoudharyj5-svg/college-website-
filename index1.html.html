@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Horizon Institute of Technology</title>
+<meta name="claude:search" content="Multi-page responsive college website for a fictional institute, Horizon Institute of Technology. Visitors browse home, about, programmes and fees, facilities, faculty, admissions, dates, gallery, student life and contact pages, and send an enquiry form. Blue and amber design with a colour-changing cursor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- FONTS: Playfair Display (headings) + Poppins (body) from Google Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500&display=swap">
+<style>
+/* ---------- 1. THEME COLOURS (change here to restyle the whole site) ---------- */
+:root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--muted:#5b6785;--main:#1d4ed8;--accent:#f59e0b;--line:#dde3f0;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#e8edfa;--muted:#9aa7c7;--main:#6d9bff;--line:#27325206}}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Poppins',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;cursor:none}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
+::selection{background:var(--accent);color:#000}               /* pseudo-element */
+a{color:inherit;text-decoration:none}
+
+/* ---------- 2. HEADER + NAVIGATION (Flexbox) ---------- */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+ padding:.7rem 5%;background:var(--main);color:#fff;flex-wrap:wrap;gap:.5rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:'Playfair Display',serif;font-weight:800;font-size:1.2rem}
+/* LOGO: inline SVG below. To use your own file instead: <img src="images/logo.png" alt="Logo" height="40"> */
+.logo svg{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+nav{display:flex;gap:.2rem;flex-wrap:wrap}
+nav a{padding:.4rem .75rem;border-radius:8px;position:relative;font-size:.9rem;transition:.25s}
+nav a::after{content:"";position:absolute;left:20%;right:20%;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transition:.25s}
+nav a:hover{background:rgba(255,255,255,.18);color:var(--accent)}      /* colour change on hover */
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+nav a.active{color:var(--accent)}
+#menuBtn{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:8px;padding:.3rem .7rem;font-size:1.1rem}
+
+/* ---------- 3. PAGES (each section = one page) ---------- */
+.page{display:none;padding:2.5rem 5%;max-width:1100px;margin:auto;animation:fade .6s}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+h2{font-size:2rem;margin-bottom:.4rem;color:var(--main)}
+.sub{color:var(--muted);margin-bottom:1.5rem}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;min-height:55vh}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);color:var(--main)}
+.art{aspect-ratio:1;border-radius:30px;background:linear-gradient(135deg,var(--main),var(--accent));display:grid;place-items:center;font-size:6rem;animation:float 4s infinite}
+/* HERO IMAGE: replace the .art box with <img src="images/campus-main.jpg" alt="Campus" style="width:100%;border-radius:30px"> */
+.btn{display:inline-block;margin-top:1rem;padding:.7rem 1.4rem;border-radius:30px;background:var(--accent);color:#000;font-weight:500;border:0;transition:.3s;cursor:none}
+.btn:hover{background:var(--main);color:#fff;transform:scale(1.06)}
+
+/* ---------- 4. CARDS + GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 10px 25px rgba(29,78,216,.18)}
+.card .ic{font-size:2.2rem}
+.card h3{margin:.4rem 0;font-size:1.15rem}
+.card:nth-child(even) h3{color:var(--main)}                          /* pseudo-class */
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.stats div{flex:1;min-width:120px;text-align:center;background:var(--main);color:#fff;border-radius:14px;padding:1rem}
+.stats b{font-size:1.8rem;display:block;color:var(--accent)}
+
+/* ---------- 5. TABLE ---------- */
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th{background:var(--main);color:#fff;text-align:left}
+th,td{padding:.75rem 1rem;border-bottom:1px solid var(--line)}
+tr:nth-child(even){background:rgba(29,78,216,.07)}
+tr:hover td{color:var(--main);font-weight:500}
+
+/* ---------- 6. LISTS / STEPS / DATES ---------- */
+.steps{list-style:none;counter-reset:s;padding:0}
+.steps li{counter-increment:s;margin:.7rem 0;padding:.9rem 1rem .9rem 3.4rem;position:relative;background:var(--card);border-radius:12px;border:1px solid var(--line);transition:.3s}
+.steps li::before{content:counter(s);position:absolute;left:.9rem;top:.8rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:#000;text-align:center;font-weight:500}
+.steps li:hover{transform:translateX(8px);border-color:var(--main)}
+.date{display:inline-block;background:var(--accent);color:#000;border-radius:8px;padding:.1rem .6rem;margin-right:.5rem;font-weight:500}
+
+/* ---------- 7. GALLERY ---------- */
+figure{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.tile{height:170px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,var(--c1),var(--c2));transition:.4s}
+figure:hover .tile{transform:scale(1.12) rotate(-2deg)}
+figure{overflow:hidden}figcaption{padding:.7rem 1rem;position:relative;background:var(--card);font-size:.9rem}
+
+/* ---------- 8. FORM ---------- */
+form{display:grid;gap:.8rem;max-width:520px}
+input,select,textarea{font:inherit;padding:.7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:none}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 4px rgba(29,78,216,.2)}
+input:invalid:not(:placeholder-shown){border-color:#dc2626}
+input::placeholder,textarea::placeholder{color:var(--muted);font-style:italic}
+#msg{font-weight:500}.err{color:#dc2626}.ok{color:#16a34a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+/* ---------- 9. FOOTER ---------- */
+footer{background:var(--ink);color:#cfd8ee;padding:2rem 5%;margin-top:3rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
+footer a:hover{color:var(--accent)}
+footer h3{color:#fff;margin-bottom:.4rem}
+
+/* ---------- 10. CUSTOM CURSOR (changes colour when hovering links/buttons/cards) ---------- */
+#cur{position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--accent);mix-blend-mode:difference;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+#cur.big{width:46px;height:46px}
+@media (hover:none){body,.btn,input,select,textarea{cursor:auto}#cur{display:none}}
+
+/* ---------- 11. RESPONSIVE (mobile / tablet / desktop) ---------- */
+@media (max-width:900px){.hero,.two{grid-template-columns:1fr}.art{max-width:300px;font-size:4rem}}
+@media (max-width:700px){#menuBtn{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<header>
+  <a href="#home" class="logo" title="Go to Home">
+    <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f59e0b"/><path d="M6 24h28M10 24a10 10 0 0 1 20 0" stroke="#1d4ed8" stroke-width="3" fill="none"/><path d="M20 8v6M12 11l3 5M28 11l-3 5" stroke="#1d4ed8" stroke-width="2.5"/></svg>
+    Horizon Institute
+  </a>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#academics">Academics</a>
+    <a href="#facilities">Facilities</a><a href="#faculty">Faculty</a><a href="#admissions">Admissions</a>
+    <a href="#dates">Dates</a><a href="#gallery">Gallery</a><a href="#life">Student Life</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ PAGE 1: HOME ============ -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Learn today. Lead tomorrow.</h1>
+      <p class="sub">Horizon Institute of Technology brings engineering, computing and management together on one green campus.</p>
+      <a class="btn" href="#admissions">Apply for 2027</a> <a class="btn" href="#academics">See programmes</a>
+    </div>
+    <div class="art">🎓</div>
+  </div>
+  <div class="stats"><div><b>25+</b>Years of excellence</div><div><b>5,000</b>Students</div><div><b>180</b>Faculty</div><div><b>92%</b>Placements</div></div>
+  <h2 style="margin-top:2rem">Highlights</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🏆</div><h3>Top-ranked programmes</h3><p>Industry-linked courses with live projects.</p></div>
+    <div class="card"><div class="ic">💻</div><h3>Smart labs</h3><p>Modern computing, electronics and design labs.</p></div>
+    <div class="card"><div class="ic">🤝</div><h3>Strong placements</h3><p>200+ recruiters visit every year.</p></div>
+    <div class="card"><div class="ic">🌿</div><h3>Green campus</h3><p>40 acres of gardens, tracks and courts.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: ABOUT ============ -->
+<section class="page" id="about">
+  <h2>About the institution</h2><p class="sub">Founded in 2000, built on curiosity.</p>
+  <div class="two">
+    <div><p>Horizon Institute of Technology is a self-financing college offering undergraduate and postgraduate programmes. Our teaching mixes theory, labs and real projects so graduates are ready for work on day one.</p><br>
+    <p><b>Vision:</b> To be a centre of learning that shapes responsible technologists.</p><br>
+    <p><b>Mission:</b> Quality teaching, research and community service for every learner.</p></div>
+    <!-- IMAGE: <img src="images/about.jpg" alt="Main building" style="width:100%;border-radius:20px"> -->
+    <div class="art" style="font-size:5rem">🏛️</div>
+  </div>
+</section>
+
+<!-- ============ PAGE 3: ACADEMICS (programmes + departments + fee table) ============ -->
+<section class="page" id="academics">
+  <h2>Academics</h2><p class="sub">Programmes and departments</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🖥️</div><h3>Computer Science</h3><p>Programming, AI, web and data.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>Electronics</h3><p>Circuits, embedded systems, IoT.</p></div>
+    <div class="card"><div class="ic">⚙️</div><h3>Mechanical</h3><p>Design, robotics, manufacturing.</p></div>
+    <div class="card"><div class="ic">📊</div><h3>Management</h3><p>Business, finance, marketing.</p></div>
+  </div>
+  <h2 style="margin-top:2rem">Sample programmes and fees</h2>
+  <div class="wrap"><table>
+    <tr><th>Programme</th><th>Duration</th><th>Fee per year (sample)</th></tr>
+    <tr><td>B.Tech Computer Science</td><td>4 years</td><td>₹1,20,000</td></tr>
+    <tr><td>B.Tech Electronics</td><td>4 years</td><td>₹1,10,000</td></tr>
+    <tr><td>B.Tech Mechanical</td><td>4 years</td><td>₹1,05,000</td></tr>
+    <tr><td>BBA</td><td>3 years</td><td>₹80,000</td></tr>
+    <tr><td>MBA</td><td>2 years</td><td>₹1,40,000</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ PAGE 4: FACILITIES ============ -->
+<section class="page" id="facilities">
+  <h2>Campus facilities</h2><p class="sub">Everything a student needs, in one place.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📚</div><h3>Central library</h3><p>50,000 books and a digital reading hall.</p></div>
+    <div class="card"><div class="ic">🔬</div><h3>Laboratories</h3><p>20 well-equipped labs.</p></div>
+    <div class="card"><div class="ic">🏠</div><h3>Hostels</h3><p>Separate hostels with Wi-Fi and mess.</p></div>
+    <div class="card"><div class="ic">⚽</div><h3>Sports complex</h3><p>Cricket, football, indoor courts and gym.</p></div>
+    <div class="card"><div class="ic">🚌</div><h3>Transport</h3><p>Bus routes covering the city.</p></div>
+    <div class="card"><div class="ic">🍽️</div><h3>Cafeteria</h3><p>Hygienic, affordable meals.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 5: FACULTY ============ -->
+<section class="page" id="faculty">
+  <h2>Faculty and leadership</h2><p class="sub">Meet the people who guide us.</p>
+  <!-- PHOTOS: replace each emoji with <img src="images/principal.jpg" alt="Dr. Anita Rao" style="width:90px;border-radius:50%"> -->
+  <div class="grid">
+    <div class="card"><div class="ic">👩‍💼</div><h3>Dr. Anita Rao</h3><p><b>Principal</b><br>Ph.D. Computer Science, 25 years of experience.</p></div>
+    <div class="card"><div class="ic">👨‍🏫</div><h3>Prof. Kiran Mehta</h3><p><b>Head, Computer Science</b><br>AI and data systems.</p></div>
+    <div class="card"><div class="ic">👩‍🔬</div><h3>Dr. Sana Iqbal</h3><p><b>Head, Electronics</b><br>Embedded systems and IoT.</p></div>
+    <div class="card"><div class="ic">👨‍💼</div><h3>Prof. Rahul Verma</h3><p><b>Head, Management</b><br>Finance and entrepreneurship.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 6: ADMISSIONS (steps + eligibility) ============ -->
+<section class="page" id="admissions">
+  <h2>Admissions</h2><p class="sub">Five simple steps</p>
+  <ol class="steps">
+    <li>Fill the online enquiry form on the Contact page.</li>
+    <li>Submit marksheets and ID proof.</li>
+    <li>Attend the entrance test or counselling.</li>
+    <li>Check the merit list and confirm your seat.</li>
+    <li>Pay the first-year fee and complete registration.</li>
+  </ol>
+  <h2 style="margin-top:2rem">Sample eligibility</h2>
+  <div class="wrap"><table>
+    <tr><th>Programme</th><th>Minimum qualification</th></tr>
+    <tr><td>B.Tech</td><td>12th with Physics, Maths and 55% marks</td></tr>
+    <tr><td>BBA</td><td>12th in any stream with 50% marks</td></tr>
+    <tr><td>MBA</td><td>Any degree with 50% marks and a valid entrance score</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ PAGE 7: DATES ============ -->
+<section class="page" id="dates">
+  <h2>Important dates and announcements</h2><p class="sub">Sample admission cycle for 2027</p>
+  <ol class="steps" style="counter-reset:none;list-style:none">
+    <li style="padding-left:1rem"><span class="date">15 Jan 2027</span>Applications open</li>
+    <li style="padding-left:1rem"><span class="date">28 Feb 2027</span>Last date to apply</li>
+    <li style="padding-left:1rem"><span class="date">15 Mar 2027</span>Entrance test</li>
+    <li style="padding-left:1rem"><span class="date">10 Apr 2027</span>Merit list published</li>
+    <li style="padding-left:1rem"><span class="date">01 Jul 2027</span>Classes begin</li>
+  </ol>
+  <div class="card" style="margin-top:1rem"><h3>📢 Announcement</h3><p>Scholarships are available for the top 10% of entrance scorers.</p></div>
+</section>
+
+<!-- ============ PAGE 8: GALLERY ============ -->
+<section class="page" id="gallery">
+  <h2>Campus gallery</h2><p class="sub">A look around Horizon.</p>
+  <!-- TO ADD REAL PHOTOS: put files in an "images" folder next to this file and replace
+       <div class="tile">📚</div> with  <img src="images/library.jpg" alt="Library" style="width:100%;height:170px;object-fit:cover"> -->
+  <div class="grid">
+    <figure><div class="tile" style="--c1:#1d4ed8;--c2:#60a5fa">📚</div><figcaption>The central library</figcaption></figure>
+    <figure><div class="tile" style="--c1:#f59e0b;--c2:#fcd34d">🔬</div><figcaption>Robotics laboratory</figcaption></figure>
+    <figure><div class="tile" style="--c1:#059669;--c2:#6ee7b7">🌳</div><figcaption>Garden walkway</figcaption></figure>
+    <figure><div class="tile" style="--c1:#db2777;--c2:#f9a8d4">🎭</div><figcaption>Annual cultural fest</figcaption></figure>
+    <figure><div class="tile" style="--c1:#7c3aed;--c2:#c4b5fd">🏟️</div><figcaption>Sports ground</figcaption></figure>
+    <figure><div class="tile" style="--c1:#0891b2;--c2:#67e8f9">🏠</div><figcaption>Student hostel</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ PAGE 9: STUDENT LIFE (support services + clubs) ============ -->
+<section class="page" id="life">
+  <h2>Student support services</h2><p class="sub">We help you succeed.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🧭</div><h3>Career cell</h3><p>Training, mock interviews and placements.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Counselling</h3><p>Free, confidential support.</p></div>
+    <div class="card"><div class="ic">💰</div><h3>Scholarships</h3><p>Merit and need-based aid.</p></div>
+    <div class="card"><div class="ic">🩺</div><h3>Health centre</h3><p>Doctor on call, 24 hours.</p></div>
+  </div>
+  <h2 style="margin-top:2rem">Clubs and activities</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">👨‍💻</div><h3>Coding club</h3><p>Hackathons every semester.</p></div>
+    <div class="card"><div class="ic">🎶</div><h3>Music and dance</h3><p>Stage shows and the annual fest.</p></div>
+    <div class="card"><div class="ic">🤖</div><h3>Robotics club</h3><p>Build and compete.</p></div>
+    <div class="card"><div class="ic">🌱</div><h3>Eco club</h3><p>Tree drives and clean-ups.</p></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 10: CONTACT + ENQUIRY FORM ============ -->
+<section class="page" id="contact">
+  <h2>Contact us</h2><p class="sub">Send an enquiry and we will reply in two working days.</p>
+  <div class="two">
+    <div class="card">
+      <h3>📍 Address</h3><p>Horizon Institute of Technology,<br>12 University Road, Hyderabad 500001</p><br>
+      <h3>📞 Phone</h3><p>+91 98765 43210</p><br>
+      <h3>✉️ Email</h3><p>admissions@horizon.edu</p>
+    </div>
+    <form id="enq" novalidate>
+      <input id="n" placeholder="Your full name">
+      <input id="e" type="email" placeholder="Your email">
+      <select id="p"><option value="">Choose a programme</option><option>B.Tech</option><option>BBA</option><option>MBA</option></select>
+      <textarea id="m" rows="4" placeholder="Your question"></textarea>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="msg"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><h3>Horizon Institute of Technology</h3><p>12 University Road, Hyderabad 500001<br>+91 98765 43210 · admissions@horizon.edu</p></div>
+  <div><h3>Quick links</h3><a href="#home">Home</a><br><a href="#admissions">Admissions</a><br><a href="#contact">Contact</a></div>
+</footer>
+
+<script>
+/* ---------- PAGE SWITCHING (works with the # in the web address) ---------- */
+const pages = document.querySelectorAll('.page');
+const links = document.querySelectorAll('nav a');
+
+// A "Back to Home" button is added at the bottom of every page except Home
+pages.forEach(p => {
+  if (p.id !== 'home') p.insertAdjacentHTML('beforeend', '<a class="btn" href="#home">← Back to College Home</a>');
+});
+
+function showPage() {
+  const id = location.hash.slice(1) || 'home';
+  pages.forEach(p => p.classList.toggle('show', p.id === id));
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  document.getElementById('nav').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showPage);
+showPage();
+
+/* Mobile menu button */
+document.getElementById('menuBtn').onclick = () => document.getElementById('nav').classList.toggle('open');
+
+/* ---------- COLOUR-CHANGING CURSOR ---------- */
+const cur = document.getElementById('cur');
+const colours = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#a855f7', '#ec4899'];
+document.addEventListener('mousemove', e => { cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px'; });
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a,button,.card,figure,li,input,select,textarea')) {
+    cur.classList.add('big');
+    cur.style.background = colours[Math.floor(Math.random() * colours.length)]; // new colour on every hover
+  } else { cur.classList.remove('big'); cur.style.background = ''; }
+});
+
+/* ---------- FORM VALIDATION (required fields + email format) ---------- */
+document.getElementById('enq').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('n').value.trim();
+  const email = document.getElementById('e').value.trim();
+  const prog = document.getElementById('p').value;
+  const msg = document.getElementById('m').value.trim();
+  const out = document.getElementById('msg');
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!name || !email || !prog || !msg) { out.className = 'err'; out.textContent = 'Please fill in every field.'; }
+  else if (!emailOk) { out.className = 'err'; out.textContent = 'Please enter a valid email, like name@example.com.'; }
+  else { out.className = 'ok'; out.textContent = 'Thank you, ' + name + '. We have received your enquiry.'; e.target.reset(); }
+});
+</script>
+</body>
+</html>
