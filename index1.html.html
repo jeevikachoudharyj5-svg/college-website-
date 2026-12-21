@@ -30,7 +30,6 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1)}
 nav a.active{color:var(--accent)}
 #menuBtn{display:none;background:none;border:2px solid #fff;color:#fff;border-radius:8px;padding:.3rem .7rem;font-size:1.1rem}
 
-/* ---------- 3. PAGES (each section = one page) ---------- */
 .page{display:none;padding:2.5rem 5%;max-width:1100px;margin:auto;animation:fade .6s}
 .page.show{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}}
@@ -43,18 +42,16 @@ h2{font-size:2rem;margin-bottom:.4rem;color:var(--main)}
 .btn{display:inline-block;margin-top:1rem;padding:.7rem 1.4rem;border-radius:30px;background:var(--accent);color:#000;font-weight:500;border:0;transition:.3s;cursor:none}
 .btn:hover{background:var(--main);color:#fff;transform:scale(1.06)}
 
-/* ---------- 4. CARDS + GRID ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 10px 25px rgba(29,78,216,.18)}
 .card .ic{font-size:2.2rem}
 .card h3{margin:.4rem 0;font-size:1.15rem}
-.card:nth-child(even) h3{color:var(--main)}                          /* pseudo-class */
+.card:nth-child(even) h3{color:var(--main)}                         
 .stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
 .stats div{flex:1;min-width:120px;text-align:center;background:var(--main);color:#fff;border-radius:14px;padding:1rem}
 .stats b{font-size:1.8rem;display:block;color:var(--accent)}
 
-/* ---------- 5. TABLE ---------- */
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
 th{background:var(--main);color:#fff;text-align:left}
@@ -62,20 +59,17 @@ th,td{padding:.75rem 1rem;border-bottom:1px solid var(--line)}
 tr:nth-child(even){background:rgba(29,78,216,.07)}
 tr:hover td{color:var(--main);font-weight:500}
 
-/* ---------- 6. LISTS / STEPS / DATES ---------- */
 .steps{list-style:none;counter-reset:s;padding:0}
 .steps li{counter-increment:s;margin:.7rem 0;padding:.9rem 1rem .9rem 3.4rem;position:relative;background:var(--card);border-radius:12px;border:1px solid var(--line);transition:.3s}
 .steps li::before{content:counter(s);position:absolute;left:.9rem;top:.8rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:#000;text-align:center;font-weight:500}
 .steps li:hover{transform:translateX(8px);border-color:var(--main)}
 .date{display:inline-block;background:var(--accent);color:#000;border-radius:8px;padding:.1rem .6rem;margin-right:.5rem;font-weight:500}
 
-/* ---------- 7. GALLERY ---------- */
 figure{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .tile{height:170px;display:grid;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,var(--c1),var(--c2));transition:.4s}
 figure:hover .tile{transform:scale(1.12) rotate(-2deg)}
 figure{overflow:hidden}figcaption{padding:.7rem 1rem;position:relative;background:var(--card);font-size:.9rem}
 
-/* ---------- 8. FORM ---------- */
 form{display:grid;gap:.8rem;max-width:520px}
 input,select,textarea{font:inherit;padding:.7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:none}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 4px rgba(29,78,216,.2)}
@@ -84,17 +78,14 @@ input::placeholder,textarea::placeholder{color:var(--muted);font-style:italic}
 #msg{font-weight:500}.err{color:#dc2626}.ok{color:#16a34a}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 
-/* ---------- 9. FOOTER ---------- */
 footer{background:var(--ink);color:#cfd8ee;padding:2rem 5%;margin-top:3rem;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
 footer a:hover{color:var(--accent)}
 footer h3{color:#fff;margin-bottom:.4rem}
 
-/* ---------- 10. CUSTOM CURSOR (changes colour when hovering links/buttons/cards) ---------- */
 #cur{position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--accent);mix-blend-mode:difference;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
 #cur.big{width:46px;height:46px}
 @media (hover:none){body,.btn,input,select,textarea{cursor:auto}#cur{display:none}}
 
-/* ---------- 11. RESPONSIVE (mobile / tablet / desktop) ---------- */
 @media (max-width:900px){.hero,.two{grid-template-columns:1fr}.art{max-width:300px;font-size:4rem}}
 @media (max-width:700px){#menuBtn{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
